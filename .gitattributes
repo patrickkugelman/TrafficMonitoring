@@ -1,0 +1,5 @@
+wwwroot/js/*.js linguist-detectable=false
+wwwroot/css/*.css linguist-detectable=false
+wwwroot/lib/**/* linguist-vendored
+wwwroot/css/site.css linguist-detectable=false
+wwwroot/js/site.js linguist-detectable=false
