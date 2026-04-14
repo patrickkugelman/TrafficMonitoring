@@ -214,6 +214,50 @@
         .card .cd{font-size:.68rem;color:#475569}
         .empty{text-align:center;color:#1e3a5f;font-size:.74rem;padding:22px 0}
 
+        /* ═══ About panel ═══ */
+        #about-content{overflow-y:auto;flex:1;padding:16px 14px 20px}
+        #about-content::-webkit-scrollbar{width:3px}
+        #about-content::-webkit-scrollbar-thumb{background:#1a2744;border-radius:2px}
+
+        .about-hero{text-align:center;padding:20px 0 18px;border-bottom:1px solid #1a2744;margin-bottom:16px}
+        .about-icon{font-size:2.4rem;margin-bottom:8px}
+        .about-title{font-size:1rem;font-weight:700;color:#f1f5f9;margin-bottom:4px}
+        .about-version{font-size:.67rem;color:#334155;text-transform:uppercase;letter-spacing:.08em}
+
+        .about-desc{font-size:.76rem;color:#64748b;line-height:1.65;margin-bottom:18px;
+                    padding:12px;background:#111e35;border-radius:8px;border:1px solid #1a2744}
+
+        .about-section-title{font-size:.62rem;color:#334155;text-transform:uppercase;
+                              letter-spacing:.08em;margin-bottom:10px;margin-top:4px}
+
+        .about-features{display:flex;flex-direction:column;gap:8px;margin-bottom:18px}
+        .af{display:flex;align-items:flex-start;gap:10px;padding:10px;
+            background:#111e35;border-radius:8px;border:1px solid #1a2744}
+        .af-icon{font-size:1.1rem;flex-shrink:0;width:24px;text-align:center;margin-top:1px}
+        .af-name{font-size:.78rem;font-weight:600;color:#cbd5e1;margin-bottom:2px}
+        .af-desc{font-size:.69rem;color:#475569;line-height:1.4}
+
+        .about-stack{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+        .ast{display:flex;align-items:center;gap:6px;padding:5px 9px;
+             background:#111e35;border:1px solid #1a2744;border-radius:20px;
+             font-size:.69rem;color:#94a3b8}
+        .ast-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+
+        .about-author{display:flex;align-items:center;gap:12px;padding:12px;
+                      background:#111e35;border-radius:10px;border:1px solid #1a2744;margin-bottom:18px}
+        .author-avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#4285f4,#1a56db);
+                       display:flex;align-items:center;justify-content:center;
+                       font-size:.8rem;font-weight:700;color:#fff;flex-shrink:0}
+        .author-name{font-size:.82rem;font-weight:600;color:#e2e8f0;margin-bottom:3px}
+        .author-link{font-size:.69rem;color:#4285f4;text-decoration:none}
+        .author-link:hover{text-decoration:underline}
+
+        .about-legend{display:flex;flex-direction:column;gap:7px}
+        .al{display:flex;align-items:flex-start;gap:10px}
+        .al-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;margin-top:3px}
+        .al-name{font-size:.76rem;font-weight:500;color:#cbd5e1;margin-bottom:1px}
+        .al-sub{font-size:.67rem;color:#475569}
+
         /* ═══ Map ═══ */
         #map-wrap{flex:1;position:relative}
         #map{width:100%;height:100%}
@@ -271,6 +315,7 @@
     <div id="tabs">
         <button class="tab active" data-tab="routes">🗺 Rute</button>
         <button class="tab" data-tab="incidents">⚠ Incidente</button>
+        <button class="tab" data-tab="about">ℹ About</button>
     </div>
 
     <!-- ── RUTE panel ── -->
@@ -339,6 +384,56 @@
             <span id="badge">NOU</span>
         </div>
         <div id="list"><div class="empty">Se încarcă datele...</div></div>
+    </div>
+
+    <!-- ── ABOUT panel ── -->
+    <div class="panel" id="panel-about">
+        <div id="about-content">
+            <div class="about-hero">
+                <div class="about-icon">🚦</div>
+                <div class="about-title">TrafficMonitoring România</div>
+                <div class="about-version">v1.0 · 2025</div>
+            </div>
+
+            <div class="about-desc">
+                Platformă web de monitorizare a traficului în timp real pentru principalele orașe din România, cu planificare de rute și alternative bazate pe incidentele active.
+            </div>
+
+            <div class="about-section-title">Funcționalități</div>
+            <div class="about-features">
+                <div class="af"><span class="af-icon">🗺</span><div><div class="af-name">Rute alternative</div><div class="af-desc">Calculează până la 3 rute cu analiza traficului live și indicații turn-by-turn</div></div></div>
+                <div class="af"><span class="af-icon">⚡</span><div><div class="af-name">Date în timp real</div><div class="af-desc">Incidente actualizate la 12 secunde via SignalR WebSocket</div></div></div>
+                <div class="af"><span class="af-icon">📍</span><div><div class="af-name">27 de orașe</div><div class="af-desc">Acoperire națională: București, Cluj, Timișoara, Iași, Constanța și altele</div></div></div>
+                <div class="af"><span class="af-icon">🔔</span><div><div class="af-name">Notificări instant</div><div class="af-desc">Toast-uri pentru incidente noi cu severitate și detalii</div></div></div>
+            </div>
+
+            <div class="about-section-title">Tehnologii</div>
+            <div class="about-stack">
+                <div class="ast"><div class="ast-dot" style="background:#512bd4"></div>ASP.NET Core 9</div>
+                <div class="ast"><div class="ast-dot" style="background:#4285f4"></div>Google Maps API</div>
+                <div class="ast"><div class="ast-dot" style="background:#22c55e"></div>SignalR</div>
+                <div class="ast"><div class="ast-dot" style="background:#f59e0b"></div>JavaScript ES2022</div>
+                <div class="ast"><div class="ast-dot" style="background:#e34c26"></div>HTML5 / CSS3</div>
+                <div class="ast"><div class="ast-dot" style="background:#94a3b8"></div>.NET 9 Background Services</div>
+            </div>
+
+            <div class="about-section-title">Autor</div>
+            <div class="about-author">
+                <div class="author-avatar">PK</div>
+                <div>
+                    <div class="author-name">Patrick Kugelman</div>
+                    <a class="author-link" href="https://github.com/patrickkugelman/TrafficMonitoring" target="_blank">github.com/patrickkugelman</a>
+                </div>
+            </div>
+
+            <div class="about-section-title">Severitate incidente</div>
+            <div class="about-legend">
+                <div class="al"><div class="al-dot" style="background:#ef4444"></div><div><div class="al-name">Drum blocat</div><div class="al-sub">Accident grav, lucrări de urgență sau inundații</div></div></div>
+                <div class="al"><div class="al-dot" style="background:#f97316"></div><div><div class="al-name">Congestionat</div><div class="al-sub">Accident minor, vehicul în pană, semafoare defecte</div></div></div>
+                <div class="al"><div class="al-dot" style="background:#eab308"></div><div><div class="al-name">Trafic intens</div><div class="al-sub">Ore de vârf, evenimente, lucrări rutiere</div></div></div>
+                <div class="al"><div class="al-dot" style="background:#22c55e"></div><div><div class="al-name">Trafic normal</div><div class="al-sub">Circulație în parametri normali</div></div></div>
+            </div>
+        </div>
     </div>
 </div>
 
